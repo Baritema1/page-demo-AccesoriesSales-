@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jewelry Sign Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background: #f5f5f7;
+}
+
+/* ================= LEFT SIDE ================= */
+
+.left {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+    color: white;
+}
+
+/* Carousel */
+.carousel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Dark overlay */
+.left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+}
+
+.left-content {
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+}
+
+.left h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.left p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* Dots */
+.dots {
+    position: absolute;
+    bottom: 30px;
+    left: 60px;
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    width: 28px;
+    border-radius: 20px;
+    background: white;
+}
+
+/* ================= RIGHT SIDE ================= */
+
+.right {
+    flex: 1;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Progress */
+.steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.step {
+    text-align: center;
+    flex: 1;
+    position: relative;
+}
+
+.step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background: #ddd;
+    z-index: -1;
+}
+
+.circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #999;
+}
+
+.active .circle {
+    border-color: #111;
+    color: #111;
+}
+
+.form-container h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.form-container p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #f8f8f8;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.divider {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 13px;
+    color: #888;
+    position: relative;
+}
+
+/* .divider::before,
+.divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #ddd;
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; } */
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #f7f7f7;
+}
+
+.secure {
+    background: #f1f1f1;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+.back-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #f3f3f3;
+    cursor: pointer;
+}
+
+.continue-btn {
+    padding: 10px 25px;
+    border-radius: 8px;
+    border: none;
+    background: #0a0a23;
+    color: white;
+    cursor: pointer;
+}
+
+.signin {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.signin a {
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media(max-width: 900px){
+    body {
+        flex-direction: column;
+    }
+    .left {
+        height: 300px;
+        padding: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT SIDE WITH CAROUSEL -->
+<div class="left">
+
+    <div class="carousel" id="carousel">
+        <div class="slide" style="background-image:url('image/fernando-andrade-potCPE_Cw8A-unsplash.jpg')"></div>
+        <div class="slide" style="background-image:url('image/matt-benson-I47VKNkgBG8-unsplash.jpg')"></div>
+        <div class="slide" style="background-image:url('image/nataliya-melnychuk-5ngCICAXiH0-unsplash.jpg')"></div>
+        <div class="slide" style="background-image:url('image/shahrukh-rehman-05IxAEjVNl0-unsplash.jpg')"></div>
+    </div>
+
+    <div class="left-content">
+        <h1>Timeless Jewelry</h1>
+        <p>Elevate every outfit with our curated collection of gold and statement pieces</p>
+    </div>
+
+    <div class="dots" id="dots"></div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right">
+    <div class="form-container">
+        <div class="steps">
+            <div class="step active">
+                <div class="circle">1</div>
+                <div>Account</div>
+            </div>
+            <div class="step">
+                <div class="circle">2</div>
+                <div>Profile</div>
+            </div>
+            <div class="step">
+                <div class="circle">3</div>
+                <div>Style Preferences</div>
+            </div>
+        </div>
+
+        <h2>Join Our Style Community</h2>
+        <p>Create your account and discover exclusive accessories</p>
+
+        <button class="social-btn">Continue with Google</button>
+        <button class="social-btn">Continue with Apple</button>
+
+        <div class="divider">OR CONTINUE WITH EMAIL</div>
+
+        <input type="email" placeholder="Enter your email">
+        <input type="password" placeholder="Create a strong password">
+        <input type="password" placeholder="Confirm your password">
+
+        <div class="secure">🔒 Your information is secure and protected</div>
+
+        <div class="actions">
+            <button class="back-btn">Back</button>
+            <button class="continue-btn">Continue</button>
+        </div>
+
+        <div class="signin">
+            Already have an account? <a href="#">Sign in</a>
+        </div>
+    </div>
+</div>
+
+<script>
+const carousel = document.getElementById("carousel");
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("dots");
+
+let index = 0;
+
+/* Create dots */
+slides.forEach((_, i) => {
+    const dot = document.createElement("div");
+    dot.classList.add("dot");
+    if(i === 0) dot.classList.add("active");
+    dot.addEventListener("click", () => moveToSlide(i));
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dot");
+
+function moveToSlide(i){
+    index = i;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+    updateDots();
+}
+
+function updateDots(){
+    dots.forEach(dot => dot.classList.remove("active"));
+    dots[index].classList.add("active");
+}
+
+/* Auto slide */
+setInterval(() => {
+    index = (index + 1) % slides.length;
+    moveToSlide(index);
+}, 4000);
+</script>
+
+</body>
+</html>
